@@ -1,0 +1,283 @@
+<!DOCTYPE html> 
+
+<html lang="pt-BR"> 
+
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Judô Brasil</title> 
+</head> 
+
+<body> 
+
+<!-- CABEÇALHO --> 
+<header> 
+
+    <h1>Judô Brasil</h1> 
+
+    <nav aria-label="Navegação principal"> 
+
+        <a href="#inicio">Início</a> 
+        <a href="#atletas">Atletas</a> 
+        <a href="#conquistas">Conquistas</a> 
+        <a href="#contato">Contato</a> 
+
+    </nav> 
+
+</header> 
+
+<!-- CONTEÚDO PRINCIPAL --> 
+<main id="inicio"> 
+
+    <!-- SEÇÃO 1 --> 
+    <section aria-labelledby="titulo-inicio"> 
+
+        <h2 id="titulo-inicio"> 
+            Atletas de Judô do Brasil 
+        </h2> 
+
+        <p> 
+            O Brasil possui uma grande história no judô, 
+            com atletas que representam o país em 
+            competições nacionais e internacionais. 
+        </p> 
+
+    </section> 
+
+    <!-- SEÇÃO 2 --> 
+    <section id="atletas" aria-labelledby="titulo-atletas"> 
+
+        <h2 id="titulo-atletas"> 
+            Atletas em destaque 
+        </h2> 
+
+        <article> 
+
+            <h3>Rafael Silva</h3> 
+
+            <p> 
+                Judoca brasileiro da categoria peso pesado. 
+            </p> 
+
+        </article> 
+
+        <article> 
+
+            <h3>Mayra Aguiar</h3> 
+
+            <p> 
+                Uma das principais atletas do judô 
+                feminino brasileiro. 
+            </p> 
+
+        </article> 
+
+        <article> 
+
+            <h3>Beatriz Souza</h3> 
+
+            <p> 
+                Judoca brasileira campeã olímpica. 
+            </p> 
+
+        </article> 
+
+    </section> 
+
+    <!-- SEÇÃO 3 --> 
+    <section id="conquistas" aria-labelledby="titulo-conquistas"> 
+
+        <h2 id="titulo-conquistas"> 
+            Conquistas do Judô Brasileiro 
+        </h2> 
+
+        <ul> 
+
+            <li>Medalhas olímpicas</li> 
+            <li>Medalhas mundiais</li> 
+            <li>Títulos internacionais</li> 
+            <li>Participações em competições internacionais</li> 
+
+        </ul> 
+
+    </section> 
+
+    <!-- SEÇÃO 4 - FORMULÁRIO --> 
+    <section id="contato" aria-labelledby="titulo-contato"> 
+
+        <h2 id="titulo-contato"> 
+            Entre em contato 
+        </h2> 
+
+        <p> 
+            Preencha o formulário abaixo para demonstrar 
+            seu interesse pelo judô. 
+        </p> 
+
+        <form action="#" method="post"> 
+
+            <!-- GRUPO DE DADOS PESSOAIS --> 
+            <fieldset> 
+
+                <legend> 
+                    Dados pessoais 
+                </legend> 
+
+                <p> 
+
+                    <label for="nome"> 
+                        Nome completo: 
+                    </label> 
+
+                    <input 
+                        type="text" 
+                        id="nome" 
+                        name="nome" 
+                        required> 
+
+                </p> 
+
+                <p> 
+
+                    <label for="email"> 
+                        E-mail: 
+                    </label> 
+
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required> 
+
+                </p> 
+
+                <p> 
+
+                    <label for="idade"> 
+                        Idade: 
+                    </label> 
+
+                    <input 
+                        type="number" 
+                        id="idade" 
+                        name="idade" 
+                        min="6" 
+                        max="80" 
+                        required> 
+
+                </p> 
+
+                <p> 
+
+                    <label for="telefone"> 
+                        Telefone: 
+                    </label> 
+
+                    <input 
+                        type="tel" 
+                        id="telefone" 
+                        name="telefone" 
+                        pattern="[0-9]{10,11}" 
+                        placeholder="11999999999"> 
+
+                </p> 
+
+            </fieldset> 
+
+            <!-- GRUPO DE INFORMAÇÕES SOBRE JUDÔ --> 
+            <fieldset> 
+
+                <legend> 
+                    Informações sobre o judô 
+                </legend> 
+
+                <p> 
+
+                    <label for="categoria"> 
+                        Categoria: 
+                    </label> 
+
+                    <select 
+                        id="categoria" 
+                        name="categoria" 
+                        required> 
+
+                        <option value=""> 
+                            Selecione uma categoria 
+                        </option> 
+
+                        <option value="sub13"> 
+                            Sub-13 
+                        </option> 
+
+                        <option value="sub15"> 
+                            Sub-15 
+                        </option> 
+
+                        <option value="sub18"> 
+                            Sub-18 
+                        </option> 
+
+                        <option value="senior"> 
+                            Sênior 
+                        </option> 
+
+                    </select> 
+
+                </p> 
+
+                <p> 
+                    Você já pratica judô? 
+                </p> 
+
+                <input 
+                    type="radio" 
+                    id="sim" 
+                    name="pratica" 
+                    value="sim" 
+                    required> 
+
+                <label for="sim"> 
+                    Sim 
+                </label> 
+
+                <input 
+                    type="radio" 
+                    id="nao" 
+                    name="pratica" 
+                    value="nao"> 
+
+                <label for="nao"> 
+                    Não 
+                </label> 
+
+                <p> 
+
+                    <label for="mensagem"> 
+                        Mensagem: 
+                    </label> 
+
+                    <textarea 
+                        id="mensagem" 
+                        name="mensagem" 
+                        rows="5"> 
+                    </textarea> 
+
+                </p> 
+
+            </fieldset> 
+
+            <button type="submit"> 
+                Enviar formulário 
+            </button> 
+
+        </form> 
+
+    </section> 
+
+</main> 
+```
+
+</body> 
+
+</html>
