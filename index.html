@@ -1,283 +1,518 @@
-<!DOCTYPE html> 
 
-<html lang="pt-BR"> 
-
-<head> 
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <title>Judô Brasil</title> 
-</head> 
-
-<body> 
-
-<!-- CABEÇALHO --> 
-<header> 
-
-    <h1>Judô Brasil</h1> 
-
-    <nav aria-label="Navegação principal"> 
-
-        <a href="#inicio">Início</a> 
-        <a href="#atletas">Atletas</a> 
-        <a href="#conquistas">Conquistas</a> 
-        <a href="#contato">Contato</a> 
-
-    </nav> 
-
-</header> 
-
-<!-- CONTEÚDO PRINCIPAL --> 
-<main id="inicio"> 
-
-    <!-- SEÇÃO 1 --> 
-    <section aria-labelledby="titulo-inicio"> 
-
-        <h2 id="titulo-inicio"> 
-            Atletas de Judô do Brasil 
-        </h2> 
-
-        <p> 
-            O Brasil possui uma grande história no judô, 
-            com atletas que representam o país em 
-            competições nacionais e internacionais. 
-        </p> 
-
-    </section> 
-
-    <!-- SEÇÃO 2 --> 
-    <section id="atletas" aria-labelledby="titulo-atletas"> 
-
-        <h2 id="titulo-atletas"> 
-            Atletas em destaque 
-        </h2> 
-
-        <article> 
-
-            <h3>Rafael Silva</h3> 
-
-            <p> 
-                Judoca brasileiro da categoria peso pesado. 
-            </p> 
-
-        </article> 
-
-        <article> 
-
-            <h3>Mayra Aguiar</h3> 
-
-            <p> 
-                Uma das principais atletas do judô 
-                feminino brasileiro. 
-            </p> 
-
-        </article> 
-
-        <article> 
-
-            <h3>Beatriz Souza</h3> 
-
-            <p> 
-                Judoca brasileira campeã olímpica. 
-            </p> 
-
-        </article> 
-
-    </section> 
-
-    <!-- SEÇÃO 3 --> 
-    <section id="conquistas" aria-labelledby="titulo-conquistas"> 
-
-        <h2 id="titulo-conquistas"> 
-            Conquistas do Judô Brasileiro 
-        </h2> 
-
-        <ul> 
-
-            <li>Medalhas olímpicas</li> 
-            <li>Medalhas mundiais</li> 
-            <li>Títulos internacionais</li> 
-            <li>Participações em competições internacionais</li> 
-
-        </ul> 
-
-    </section> 
-
-    <!-- SEÇÃO 4 - FORMULÁRIO --> 
-    <section id="contato" aria-labelledby="titulo-contato"> 
-
-        <h2 id="titulo-contato"> 
-            Entre em contato 
-        </h2> 
-
-        <p> 
-            Preencha o formulário abaixo para demonstrar 
-            seu interesse pelo judô. 
-        </p> 
-
-        <form action="#" method="post"> 
-
-            <!-- GRUPO DE DADOS PESSOAIS --> 
-            <fieldset> 
-
-                <legend> 
-                    Dados pessoais 
-                </legend> 
-
-                <p> 
-
-                    <label for="nome"> 
-                        Nome completo: 
-                    </label> 
-
-                    <input 
-                        type="text" 
-                        id="nome" 
-                        name="nome" 
-                        required> 
-
-                </p> 
-
-                <p> 
-
-                    <label for="email"> 
-                        E-mail: 
-                    </label> 
-
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        required> 
-
-                </p> 
-
-                <p> 
-
-                    <label for="idade"> 
-                        Idade: 
-                    </label> 
-
-                    <input 
-                        type="number" 
-                        id="idade" 
-                        name="idade" 
-                        min="6" 
-                        max="80" 
-                        required> 
-
-                </p> 
-
-                <p> 
-
-                    <label for="telefone"> 
-                        Telefone: 
-                    </label> 
-
-                    <input 
-                        type="tel" 
-                        id="telefone" 
-                        name="telefone" 
-                        pattern="[0-9]{10,11}" 
-                        placeholder="11999999999"> 
-
-                </p> 
-
-            </fieldset> 
-
-            <!-- GRUPO DE INFORMAÇÕES SOBRE JUDÔ --> 
-            <fieldset> 
-
-                <legend> 
-                    Informações sobre o judô 
-                </legend> 
-
-                <p> 
-
-                    <label for="categoria"> 
-                        Categoria: 
-                    </label> 
-
-                    <select 
-                        id="categoria" 
-                        name="categoria" 
-                        required> 
-
-                        <option value=""> 
-                            Selecione uma categoria 
-                        </option> 
-
-                        <option value="sub13"> 
-                            Sub-13 
-                        </option> 
-
-                        <option value="sub15"> 
-                            Sub-15 
-                        </option> 
-
-                        <option value="sub18"> 
-                            Sub-18 
-                        </option> 
-
-                        <option value="senior"> 
-                            Sênior 
-                        </option> 
-
-                    </select> 
-
-                </p> 
-
-                <p> 
-                    Você já pratica judô? 
-                </p> 
-
-                <input 
-                    type="radio" 
-                    id="sim" 
-                    name="pratica" 
-                    value="sim" 
-                    required> 
-
-                <label for="sim"> 
-                    Sim 
-                </label> 
-
-                <input 
-                    type="radio" 
-                    id="nao" 
-                    name="pratica" 
-                    value="nao"> 
-
-                <label for="nao"> 
-                    Não 
-                </label> 
-
-                <p> 
-
-                    <label for="mensagem"> 
-                        Mensagem: 
-                    </label> 
-
-                    <textarea 
-                        id="mensagem" 
-                        name="mensagem" 
-                        rows="5"> 
-                    </textarea> 
-
-                </p> 
-
-            </fieldset> 
-
-            <button type="submit"> 
-                Enviar formulário 
-            </button> 
-
-        </form> 
-
-    </section> 
-
-</main> 
-```
-
-</body> 
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judô Brasil</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            color: #17231d;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #063b24;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #f4c542;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f4c542;
+        }
+
+        .banner {
+            background:
+                linear-gradient(
+                    rgba(0, 30, 15, 0.75),
+                    rgba(0, 30, 15, 0.75)
+                ),
+                url("https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1400&q=80");
+
+            background-position: center;
+            background-size: cover;
+            padding: 110px 7%;
+            color: white;
+            text-align: center;
+        }
+
+        .banner h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            max-width: 700px;
+            margin: auto;
+            font-size: 18px;
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #f4c542;
+            color: #17231d;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 60px 7%;
+        }
+
+        section h2 {
+            color: #087443;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .descricao {
+            max-width: 850px;
+            margin-bottom: 30px;
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-conteudo {
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #087443;
+            margin-bottom: 10px;
+        }
+
+        .escuro {
+            background: #062b1b;
+            color: white;
+        }
+
+        .escuro h2 {
+            color: #f4c542;
+        }
+
+        .video {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .video iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            display: block;
+        }
+
+        .video p {
+            padding: 15px;
+            color: #17231d;
+        }
+
+        .link-video {
+            color: #f4c542;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #03180f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .banner h2 {
+                font-size: 32px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            section {
+                padding: 40px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🥋 Judô Brasil</h1>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#historia">História</a>
+            <a href="#atletas">Atletas</a>
+            <a href="#videos">Vídeos</a>
+            <a href="#galeria">Galeria</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+        <section class="banner" id="inicio">
+            <h2>Judô Brasileiro</h2>
+
+            <p>
+                Conheça a história do judô no Brasil,
+                seus grandes atletas e os valores que
+                fazem desse esporte uma verdadeira
+                escola de disciplina e respeito.
+            </p>
+
+            <a href="#historia" class="botao">
+                Conheça nossa história
+            </a>
+        </section>
+
+        <!-- HISTÓRIA -->
+        <section id="historia">
+            <h2>A história do judô</h2>
+
+            <p class="descricao">
+                O judô foi criado no Japão por Jigoro Kano,
+                em 1882. A modalidade chegou ao Brasil
+                principalmente por meio da imigração japonesa.
+                Com o passar dos anos, conquistou espaço
+                em academias, escolas, clubes e projetos sociais.
+
+                Hoje, o Brasil é reconhecido internacionalmente
+                pelos resultados de seus atletas em competições
+                mundiais e nos Jogos Olímpicos.
+            </p>
+
+            <div class="grade">
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=900&q=80"
+                        alt="Treinamento de luta"
+                        loading="lazy"
+                    >
+
+                    <div class="card-conteudo">
+                        <h3>O tatame</h3>
+                        <p>
+                            É o espaço onde os judocas aprendem
+                            técnicas, desenvolvem habilidades
+                            e praticam o respeito.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+                        alt="Treinamento físico"
+                        loading="lazy"
+                    >
+
+                    <div class="card-conteudo">
+                        <h3>Preparação física</h3>
+                        <p>
+                            O treinamento ajuda a desenvolver
+                            força, resistência, equilíbrio
+                            e concentração.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
+                        alt="Atleta em atividade esportiva"
+                        loading="lazy"
+                    >
+
+                    <div class="card-conteudo">
+                        <h3>Competições</h3>
+                        <p>
+                            Os atletas colocam em prática
+                            suas técnicas e representam
+                            suas equipes e o Brasil.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ATLETAS -->
+        <section class="escuro" id="atletas">
+            <h2>Grandes atletas brasileiros</h2>
+
+            <p class="descricao">
+                Conheça alguns nomes que marcaram
+                a história do judô brasileiro.
+            </p>
+
+            <div class="grade">
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
+                        alt="Arena esportiva"
+                        loading="lazy"
+                    >
+
+                    <div class="card-conteudo">
+                        <h3>Sarah Menezes</h3>
+                        <p>
+                            Conquistou a medalha de ouro
+                            nos Jogos Olímpicos de Londres,
+                            em 2012.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1506629905607-d9c297d4e9a6?auto=format&fit=crop&w=900&q=80"
+                        alt="Atleta se preparando para treinar"
+                        loading="lazy"
+                    >
+
+                    <div class="card-conteudo">
+                        <h3>Rafaela Silva</h3>
+                        <p>
+                            Foi campeã olímpica nos Jogos
+                            do Rio de Janeiro, em 2016,
+                            e campeã mundial.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80"
+                        alt="Atleta praticando esporte"
+                        loading="lazy"
+                    >
+
+                    <div class="card-conteudo">
+                        <h3>Rogério Sampaio</h3>
+                        <p>
+                            Conquistou o ouro olímpico
+                            em Barcelona, em 1992,
+                            representando o Brasil.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- VÍDEOS -->
+        <section id="videos">
+            <h2>Vídeos sobre judô</h2>
+
+            <p class="descricao">
+                Assista a conteúdos sobre técnicas,
+                história e conquistas do judô brasileiro.
+            </p>
+
+            <div class="grade">
+
+                <article class="video">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=search&list=jud%C3%B4%20brasileiro%20conquistas%20ol%C3%ADmpicas"
+                        title="Vídeos sobre conquistas do judô brasileiro"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p>
+                        <strong>Conquistas brasileiras</strong><br>
+                        Vídeos sobre atletas e medalhas.
+                    </p>
+                </article>
+
+                <article class="video">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=search&list=jud%C3%B4%20t%C3%A9cnicas%20b%C3%A1sicas"
+                        title="Vídeos de técnicas básicas de judô"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p>
+                        <strong>Técnicas de judô</strong><br>
+                        Conheça os fundamentos da modalidade.
+                    </p>
+                </article>
+
+            </div>
+
+            <p>
+                Se os vídeos não carregarem incorporados,
+                abra o
+                <a
+                    href="https://www.youtube.com/results?search_query=jud%C3%B4+brasileiro"
+                    target="_blank"
+                    rel="noopener">
+                    YouTube para assistir aos conteúdos.
+                </a>
+            </p>
+        </section>
+
+        <!-- GALERIA -->
+        <section id="galeria">
+            <h2>Galeria de fotos</h2>
+
+            <p class="descricao">
+                Imagens ilustrativas relacionadas ao
+                treinamento e à prática esportiva.
+            </p>
+
+            <div class="grade">
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=900&q=80"
+                        alt="Treinamento no tatame"
+                        loading="lazy"
+                    >
+                    <div class="card-conteudo">
+                        <h3>Treinamento</h3>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+                        alt="Preparação física de atletas"
+                        loading="lazy"
+                    >
+                    <div class="card-conteudo">
+                        <h3>Preparação</h3>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img
+                        src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
+                        alt="Evento esportivo"
+                        loading="lazy"
+                    >
+                    <div class="card-conteudo">
+                        <h3>Esporte e superação</h3>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- VALORES -->
+        <section class="escuro">
+            <h2>Os valores do judô</h2>
+
+            <div class="grade">
+
+                <article class="card">
+                    <div class="card-conteudo">
+                        <h3>Respeito</h3>
+                        <p>
+                            Respeitar professores, colegas,
+                            adversários e as regras.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-conteudo">
+                        <h3>Disciplina</h3>
+                        <p>
+                            Treinar com responsabilidade
+                            e dedicação.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-conteudo">
+                        <h3>Amizade</h3>
+                        <p>
+                            Aprender junto com os colegas
+                            e ajudar todos a evoluir.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>🥋 Judô Brasil</h3>
+        <p>Projeto acadêmico sobre o judô brasileiro.</p>
+        <p>Respeito, disciplina e superação.</p>
+    </footer>
+
+</body>
 </html>
