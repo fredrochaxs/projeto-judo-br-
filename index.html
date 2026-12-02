@@ -1,125 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página sobre o judô brasileiro: história, grandes atletas, vídeos, galeria e quiz.">
     <title>Judô Brasil</title>
+    <script>document.documentElement.classList.add('js');</script>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --verde-900: #03180f;
+            --verde-800: #062b1b;
+            --verde-700: #063b24;
+            --verde-500: #087443;
+            --ouro: #f4c542;
+            --fundo: #f4f7f5;
+            --texto: #17231d;
+            --cartao: #ffffff;
+            --borda: #dbe5df;
+            --titulo: #087443;
+            --sombra: 0 4px 12px #00000015;
         }
+
+        [data-tema="escuro"] {
+            --fundo: #0c1511;
+            --texto: #e6efe9;
+            --cartao: #14221b;
+            --borda: #25382e;
+            --titulo: #4fd18b;
+            --sombra: 0 4px 12px #00000055;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 90px;
         }
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f7f5;
-            color: #17231d;
+            background: var(--fundo);
+            color: var(--texto);
             line-height: 1.6;
+            transition: background .3s, color .3s;
         }
 
+        :focus-visible {
+            outline: 3px solid var(--ouro);
+            outline-offset: 3px;
+        }
+
+        /* ---------- Barra de progresso ---------- */
+        #progresso {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--ouro);
+            transform: scaleX(0);
+            transform-origin: left;
+            z-index: 100;
+        }
+
+        /* ---------- Cabeçalho ---------- */
         header {
-            background: #063b24;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--verde-700);
             color: white;
-            padding: 20px 7%;
+            padding: 16px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 12px;
+            transition: box-shadow .3s;
         }
 
-        header h1 {
-            color: #f4c542;
-        }
+        header.rolou { box-shadow: 0 4px 18px #00000055; }
 
-        nav {
+        header h1 { color: var(--ouro); font-size: 26px; }
+
+        .cabecalho-direita {
             display: flex;
+            align-items: center;
             gap: 18px;
             flex-wrap: wrap;
         }
+
+        nav { display: flex; gap: 18px; flex-wrap: wrap; }
 
         nav a {
             color: white;
             text-decoration: none;
             font-weight: bold;
+            padding: 4px 0;
+            border-bottom: 3px solid transparent;
+            transition: color .2s, border-color .2s;
         }
 
-        nav a:hover {
-            color: #f4c542;
+        nav a:hover { color: var(--ouro); }
+        nav a.ativo { color: var(--ouro); border-bottom-color: var(--ouro); }
+
+        .btn-icone {
+            background: transparent;
+            border: 2px solid #ffffff66;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
         }
 
+        .btn-icone:hover { background: #ffffff1f; border-color: var(--ouro); }
+
+        #btn-menu { display: none; }
+
+        /* ---------- Banner ---------- */
         .banner {
             background:
-                linear-gradient(
-                    rgba(0, 30, 15, 0.75),
-                    rgba(0, 30, 15, 0.75)
-                ),
+                linear-gradient(rgba(0, 30, 15, 0.75), rgba(0, 30, 15, 0.75)),
                 url("https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1400&q=80");
-
             background-position: center;
             background-size: cover;
+            background-color: var(--verde-800);
             padding: 110px 7%;
             color: white;
             text-align: center;
         }
 
         .banner h2 {
+            color: white;
             font-size: 42px;
             margin-bottom: 20px;
         }
 
-        .banner p {
-            max-width: 700px;
-            margin: auto;
-            font-size: 18px;
-        }
+        .banner p { max-width: 700px; margin: auto; font-size: 18px; }
 
         .botao {
             display: inline-block;
             margin-top: 25px;
             padding: 12px 25px;
-            background: #f4c542;
+            background: var(--ouro);
             color: #17231d;
             text-decoration: none;
+            border: 0;
             border-radius: 6px;
             font-weight: bold;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
         }
 
-        section {
-            padding: 60px 7%;
+        .botao:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #00000040; }
+
+        @keyframes entrada {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: none; }
         }
+
+        .banner h2, .banner p, .banner .botao { animation: entrada .8s ease both; }
+        .banner p { animation-delay: .15s; }
+        .banner .botao { animation-delay: .3s; }
+
+        /* ---------- Seções ---------- */
+        section { padding: 60px 7%; }
 
         section h2 {
-            color: #087443;
+            color: var(--titulo);
             font-size: 30px;
             margin-bottom: 20px;
         }
 
-        .descricao {
-            max-width: 850px;
-            margin-bottom: 30px;
-        }
+        .descricao { max-width: 850px; margin-bottom: 20px; }
 
         .grade {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 25px;
         }
 
         .card {
-            background: white;
+            background: var(--cartao);
+            color: var(--texto);
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 12px #00000015;
+            box-shadow: var(--sombra);
+            transition: transform .25s, box-shadow .25s;
         }
+
+        .card:hover { transform: translateY(-4px); }
 
         .card img {
             width: 100%;
@@ -128,88 +203,352 @@
             display: block;
         }
 
-        .card-conteudo {
-            padding: 20px;
+        .card-conteudo { padding: 20px; }
+        .card h3 { color: var(--titulo); margin-bottom: 10px; }
+
+        .escuro { background: var(--verde-800); color: white; }
+        .escuro h2 { color: var(--ouro); }
+
+        /* ---------- Linha do tempo ---------- */
+        .linha-tempo {
+            list-style: none;
+            max-width: 850px;
+            margin: 10px 0 35px;
+            border-left: 3px solid var(--verde-500);
+            padding-left: 22px;
         }
 
-        .card h3 {
-            color: #087443;
-            margin-bottom: 10px;
+        .linha-tempo li { position: relative; padding-bottom: 14px; }
+
+        .linha-tempo li::before {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 8px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--ouro);
+            border: 3px solid var(--verde-500);
         }
 
-        .escuro {
-            background: #062b1b;
+        .linha-tempo strong { color: var(--titulo); margin-right: 6px; }
+
+        /* ---------- Atletas ---------- */
+        .atleta-topo {
+            background: linear-gradient(135deg, #087443, #063b24);
             color: white;
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-        .escuro h2 {
-            color: #f4c542;
+        .atleta-topo .medalha { font-size: 44px; line-height: 1; }
+        .atleta-topo .ano { font-size: 34px; font-weight: bold; color: var(--ouro); line-height: 1; }
+        .atleta-topo .local { font-size: 14px; opacity: .85; }
+
+        .mais {
+            margin-top: 14px;
+            background: none;
+            border: 2px solid var(--verde-500);
+            color: var(--titulo);
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .2s, color .2s;
         }
 
+        .mais:hover, .mais[aria-expanded="true"] { background: var(--verde-500); color: white; }
+
+        .extra { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--borda); }
+
+        /* ---------- Vídeos ---------- */
         .video {
-            background: #ffffff;
+            background: var(--cartao);
+            color: var(--texto);
             border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+
+        .palco {
+            aspect-ratio: 16 / 9;
+            background: #000;
+            position: relative;
+        }
+
+        .palco iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+        .play {
+            all: unset;
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .play:focus-visible { outline: 3px solid var(--ouro); outline-offset: -3px; }
+
+        .play img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+
+        .play-icone {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--ouro);
+            color: #17231d;
+            display: grid;
+            place-items: center;
+            font-size: 26px;
+            padding-left: 5px;
+            transition: transform .2s;
+        }
+
+        .play:hover .play-icone { transform: scale(1.12); }
+
+        .sem-video {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            padding: 16px;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(135deg, #087443, #03180f);
+        }
+
+        .sem-video span { font-size: 40px; color: var(--ouro); }
+        .sem-video small { opacity: .8; }
+
+        .video p { padding: 15px; }
+
+        .aviso-video { margin-top: 20px; }
+        .aviso-video a { color: var(--titulo); font-weight: bold; }
+
+        /* ---------- Galeria ---------- */
+        .galeria-item {
+            all: unset;
+            display: block;
+            cursor: zoom-in;
+            background: var(--cartao);
+            color: var(--texto);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: transform .25s;
+        }
+
+        .galeria-item:hover { transform: translateY(-4px); }
+        .galeria-item:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+
+        .galeria-item img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+        .galeria-item .legenda { display: block; padding: 14px 20px; font-weight: bold; color: var(--titulo); }
+
+        dialog#lightbox {
+            border: 0;
+            background: transparent;
+            max-width: 100vw;
+            max-height: 100vh;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
             overflow: hidden;
         }
 
-        .video iframe {
+        dialog#lightbox::backdrop { background: rgba(0, 10, 5, .92); }
+
+        .lb-palco {
             width: 100%;
-            aspect-ratio: 16 / 9;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 16px 30px;
+        }
+
+        .lb-palco figure { max-width: 1000px; width: 100%; text-align: center; color: white; }
+
+        .lb-palco img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .lb-palco figcaption { margin-top: 12px; }
+
+        .lb-btn {
+            position: absolute;
+            background: #ffffff22;
             border: 0;
-            display: block;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
         }
 
-        .video p {
-            padding: 15px;
-            color: #17231d;
+        .lb-btn:hover { background: #ffffff44; }
+        .lb-fechar { top: 14px; right: 14px; }
+        .lb-ant { left: 12px; top: 50%; }
+        .lb-prox { right: 12px; top: 50%; }
+
+        /* ---------- Quiz ---------- */
+        .quiz {
+            background: var(--cartao);
+            border-radius: 12px;
+            box-shadow: var(--sombra);
+            padding: 28px;
+            max-width: 720px;
         }
 
-        .link-video {
-            color: #f4c542;
-            display: inline-block;
-            margin-top: 20px;
+        .quiz-topo {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
         }
 
+        .quiz-barra { height: 8px; background: var(--borda); border-radius: 4px; overflow: hidden; margin-bottom: 22px; }
+        .quiz-barra div { height: 100%; width: 0; background: var(--verde-500); transition: width .4s; }
+
+        .quiz h3 { font-size: 20px; margin-bottom: 16px; }
+
+        .opcoes { display: grid; gap: 10px; }
+
+        .opcao {
+            text-align: left;
+            padding: 12px 16px;
+            border: 2px solid var(--borda);
+            background: transparent;
+            color: var(--texto);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+
+        .opcao:hover:not(:disabled) { border-color: var(--verde-500); }
+        .opcao:disabled { cursor: default; }
+        .opcao.certa { border-color: #1b9a5a; background: #1b9a5a26; }
+        .opcao.errada { border-color: #d64545; background: #d6454526; }
+
+        .feedback { margin-top: 16px; min-height: 26px; font-weight: bold; }
+
+        .resultado { text-align: center; }
+        .resultado .nota { font-size: 48px; font-weight: bold; color: var(--titulo); }
+
+        /* ---------- Valores ---------- */
+        .valor-icone { font-size: 34px; display: block; margin-bottom: 8px; }
+
+        /* ---------- Rodapé e voltar ao topo ---------- */
         footer {
-            background: #03180f;
+            background: var(--verde-900);
             color: white;
             text-align: center;
             padding: 30px;
         }
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+        #topo {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--ouro);
+            color: #17231d;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 14px #00000055;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity .3s, transform .3s;
+            z-index: 40;
+        }
 
-            .banner h2 {
-                font-size: 32px;
-            }
+        #topo.visivel { opacity: 1; pointer-events: auto; transform: none; }
+
+        /* ---------- Revelar ao rolar ---------- */
+        .js .revelar { opacity: 0; transform: translateY(18px); }
+        .js .revelar.visivel { opacity: 1; transform: none; transition: opacity .6s, transform .6s; }
+
+        /* ---------- Responsivo ---------- */
+        @media (max-width: 760px) {
+            #btn-menu { display: inline-block; }
+
+            .cabecalho-direita { gap: 10px; }
 
             nav {
-                gap: 12px;
+                display: none;
+                order: 3;
+                width: 100%;
+                flex-direction: column;
+                gap: 6px;
+                padding-top: 10px;
             }
 
-            section {
-                padding: 40px 6%;
+            nav.aberto { display: flex; }
+
+            header { padding: 14px 6%; }
+            header .cabecalho-direita { flex: 1; justify-content: flex-end; flex-wrap: wrap; }
+            header nav { flex-basis: 100%; }
+            .banner h2 { font-size: 32px; }
+            .banner { padding: 80px 6%; }
+            section { padding: 40px 6%; }
+            .quiz { padding: 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
             }
+            .js .revelar { opacity: 1; transform: none; }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
+    <div id="progresso" aria-hidden="true"></div>
+
+    <header id="cabecalho">
         <h1>🥋 Judô Brasil</h1>
 
-        <nav>
-            <a href="#inicio">Início</a>
-            <a href="#historia">História</a>
-            <a href="#atletas">Atletas</a>
-            <a href="#videos">Vídeos</a>
-            <a href="#galeria">Galeria</a>
-        </nav>
+        <div class="cabecalho-direita">
+            <nav id="menu" aria-label="Menu principal">
+                <a href="#inicio">Início</a>
+                <a href="#historia">História</a>
+                <a href="#atletas">Atletas</a>
+                <a href="#videos">Vídeos</a>
+                <a href="#galeria">Galeria</a>
+                <a href="#quiz">Quiz</a>
+                <a href="#valores">Valores</a>
+            </nav>
+
+            <button class="btn-icone" id="btn-tema" type="button" aria-label="Ativar modo escuro" aria-pressed="false">🌙</button>
+            <button class="btn-icone" id="btn-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+        </div>
     </header>
 
     <main>
@@ -225,9 +564,7 @@
                 escola de disciplina e respeito.
             </p>
 
-            <a href="#historia" class="botao">
-                Conheça nossa história
-            </a>
+            <a href="#historia" class="botao">Conheça nossa história</a>
         </section>
 
         <!-- HISTÓRIA -->
@@ -240,21 +577,31 @@
                 principalmente por meio da imigração japonesa.
                 Com o passar dos anos, conquistou espaço
                 em academias, escolas, clubes e projetos sociais.
+            </p>
 
+            <p class="descricao">
                 Hoje, o Brasil é reconhecido internacionalmente
                 pelos resultados de seus atletas em competições
                 mundiais e nos Jogos Olímpicos.
             </p>
 
+            <ol class="linha-tempo" aria-label="Linha do tempo do judô">
+                <li class="revelar"><strong>1882</strong> Jigoro Kano cria o judô no Japão.</li>
+                <li class="revelar"><strong>1908</strong> Chegam ao Brasil os primeiros imigrantes japoneses.</li>
+                <li class="revelar"><strong>1972</strong> O Brasil conquista sua primeira medalha olímpica no judô, em Munique.</li>
+                <li class="revelar"><strong>1988</strong> Aurélio Miguel conquista o primeiro ouro olímpico do judô brasileiro, em Seul.</li>
+                <li class="revelar"><strong>1992</strong> Rogério Sampaio é ouro em Barcelona.</li>
+                <li class="revelar"><strong>2012</strong> Sarah Menezes é ouro em Londres.</li>
+                <li class="revelar"><strong>2016</strong> Rafaela Silva é ouro no Rio de Janeiro.</li>
+            </ol>
+
             <div class="grade">
 
-                <article class="card">
+                <article class="card revelar">
                     <img
                         src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=900&q=80"
-                        alt="Treinamento de luta"
-                        loading="lazy"
-                    >
-
+                        alt="Treinamento de luta no tatame"
+                        loading="lazy">
                     <div class="card-conteudo">
                         <h3>O tatame</h3>
                         <p>
@@ -265,13 +612,11 @@
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card revelar">
                     <img
                         src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
                         alt="Treinamento físico"
-                        loading="lazy"
-                    >
-
+                        loading="lazy">
                     <div class="card-conteudo">
                         <h3>Preparação física</h3>
                         <p>
@@ -282,13 +627,11 @@
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card revelar">
                     <img
                         src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
                         alt="Atleta em atividade esportiva"
-                        loading="lazy"
-                    >
-
+                        loading="lazy">
                     <div class="card-conteudo">
                         <h3>Competições</h3>
                         <p>
@@ -313,13 +656,14 @@
 
             <div class="grade">
 
-                <article class="card">
-                    <img
-                        src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
-                        alt="Arena esportiva"
-                        loading="lazy"
-                    >
-
+                <article class="card atleta revelar">
+                    <div class="atleta-topo">
+                        <span class="medalha" aria-hidden="true">🥇</span>
+                        <div>
+                            <div class="ano">2012</div>
+                            <div class="local">Jogos Olímpicos de Londres</div>
+                        </div>
+                    </div>
                     <div class="card-conteudo">
                         <h3>Sarah Menezes</h3>
                         <p>
@@ -327,16 +671,25 @@
                             nos Jogos Olímpicos de Londres,
                             em 2012.
                         </p>
+                        <button class="mais" type="button" aria-expanded="false" aria-controls="extra-sarah">Saiba mais</button>
+                        <div class="extra" id="extra-sarah" hidden>
+                            <p>
+                                Natural de Teresina, no Piauí, foi a primeira
+                                mulher brasileira a conquistar um ouro olímpico
+                                no judô. Competiu na categoria até 48 kg.
+                            </p>
+                        </div>
                     </div>
                 </article>
 
-                <article class="card">
-                    <img
-                        src="https://images.unsplash.com/photo-1506629905607-d9c297d4e9a6?auto=format&fit=crop&w=900&q=80"
-                        alt="Atleta se preparando para treinar"
-                        loading="lazy"
-                    >
-
+                <article class="card atleta revelar">
+                    <div class="atleta-topo">
+                        <span class="medalha" aria-hidden="true">🥇</span>
+                        <div>
+                            <div class="ano">2016</div>
+                            <div class="local">Jogos Olímpicos do Rio de Janeiro</div>
+                        </div>
+                    </div>
                     <div class="card-conteudo">
                         <h3>Rafaela Silva</h3>
                         <p>
@@ -344,16 +697,27 @@
                             do Rio de Janeiro, em 2016,
                             e campeã mundial.
                         </p>
+                        <button class="mais" type="button" aria-expanded="false" aria-controls="extra-rafaela">Saiba mais</button>
+                        <div class="extra" id="extra-rafaela" hidden>
+                            <p>
+                                Cresceu na Cidade de Deus, no Rio de Janeiro,
+                                e começou no judô aos 5 anos. Na final até 57 kg
+                                venceu a mongol Sumiya Dorjsuren e deu ao Brasil
+                                o primeiro ouro dos Jogos Rio 2016. Também foi
+                                campeã mundial em 2013.
+                            </p>
+                        </div>
                     </div>
                 </article>
 
-                <article class="card">
-                    <img
-                        src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80"
-                        alt="Atleta praticando esporte"
-                        loading="lazy"
-                    >
-
+                <article class="card atleta revelar">
+                    <div class="atleta-topo">
+                        <span class="medalha" aria-hidden="true">🥇</span>
+                        <div>
+                            <div class="ano">1992</div>
+                            <div class="local">Jogos Olímpicos de Barcelona</div>
+                        </div>
+                    </div>
                     <div class="card-conteudo">
                         <h3>Rogério Sampaio</h3>
                         <p>
@@ -361,6 +725,13 @@
                             em Barcelona, em 1992,
                             representando o Brasil.
                         </p>
+                        <button class="mais" type="button" aria-expanded="false" aria-controls="extra-rogerio">Saiba mais</button>
+                        <div class="extra" id="extra-rogerio" hidden>
+                            <p>
+                                Foi o segundo ouro olímpico da história do judô
+                                brasileiro, depois de Aurélio Miguel, em Seul, 1988.
+                            </p>
+                        </div>
                     </div>
                 </article>
 
@@ -376,30 +747,30 @@
                 história e conquistas do judô brasileiro.
             </p>
 
+            <!--
+                COMO TROCAR O VÍDEO:
+                cole o link do YouTube dentro de data-youtube="" (qualquer formato:
+                youtube.com/watch?v=..., youtu.be/... ou youtube.com/shorts/...).
+                Enquanto estiver vazio, o cartão abre a busca do YouTube.
+            -->
             <div class="grade">
 
-                <article class="video">
-                    <iframe
-                        src="https://www.youtube.com/embed?listType=search&list=jud%C3%B4%20brasileiro%20conquistas%20ol%C3%ADmpicas"
-                        title="Vídeos sobre conquistas do judô brasileiro"
-                        loading="lazy"
-                        allowfullscreen>
-                    </iframe>
-
+                <article class="video revelar"
+                    data-youtube=""
+                    data-titulo="Conquistas do judô brasileiro"
+                    data-busca="judô brasileiro conquistas olímpicas">
+                    <div class="palco"></div>
                     <p>
                         <strong>Conquistas brasileiras</strong><br>
                         Vídeos sobre atletas e medalhas.
                     </p>
                 </article>
 
-                <article class="video">
-                    <iframe
-                        src="https://www.youtube.com/embed?listType=search&list=jud%C3%B4%20t%C3%A9cnicas%20b%C3%A1sicas"
-                        title="Vídeos de técnicas básicas de judô"
-                        loading="lazy"
-                        allowfullscreen>
-                    </iframe>
-
+                <article class="video revelar"
+                    data-youtube=""
+                    data-titulo="Técnicas básicas de judô"
+                    data-busca="judô técnicas básicas">
+                    <div class="palco"></div>
                     <p>
                         <strong>Técnicas de judô</strong><br>
                         Conheça os fundamentos da modalidade.
@@ -408,15 +779,9 @@
 
             </div>
 
-            <p>
-                Se os vídeos não carregarem incorporados,
-                abra o
-                <a
-                    href="https://www.youtube.com/results?search_query=jud%C3%B4+brasileiro"
-                    target="_blank"
-                    rel="noopener">
-                    YouTube para assistir aos conteúdos.
-                </a>
+            <p class="aviso-video">
+                Quer ver mais? Abra o
+                <a href="https://www.youtube.com/results?search_query=jud%C3%B4+brasileiro" target="_blank" rel="noopener">YouTube e pesquise sobre judô brasileiro</a>.
             </p>
         </section>
 
@@ -427,54 +792,90 @@
             <p class="descricao">
                 Imagens ilustrativas relacionadas ao
                 treinamento e à prática esportiva.
+                Clique em uma foto para ampliar.
             </p>
 
-            <div class="grade">
+            <div class="grade" id="galeria-grade">
 
-                <article class="card">
-                    <img
-                        src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=900&q=80"
-                        alt="Treinamento no tatame"
-                        loading="lazy"
-                    >
-                    <div class="card-conteudo">
-                        <h3>Treinamento</h3>
-                    </div>
-                </article>
+                <button type="button" class="galeria-item revelar"
+                    data-grande="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1600&q=80"
+                    data-legenda="Treinamento no tatame">
+                    <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=900&q=80"
+                         alt="Treinamento no tatame" loading="lazy">
+                    <span class="legenda">Treinamento</span>
+                </button>
 
-                <article class="card">
-                    <img
-                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
-                        alt="Preparação física de atletas"
-                        loading="lazy"
-                    >
-                    <div class="card-conteudo">
-                        <h3>Preparação</h3>
-                    </div>
-                </article>
+                <button type="button" class="galeria-item revelar"
+                    data-grande="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=80"
+                    data-legenda="Preparação física de atletas">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+                         alt="Preparação física de atletas" loading="lazy">
+                    <span class="legenda">Preparação</span>
+                </button>
 
-                <article class="card">
-                    <img
-                        src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
-                        alt="Evento esportivo"
-                        loading="lazy"
-                    >
-                    <div class="card-conteudo">
-                        <h3>Esporte e superação</h3>
-                    </div>
-                </article>
+                <button type="button" class="galeria-item revelar"
+                    data-grande="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1600&q=80"
+                    data-legenda="Esporte e superação">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
+                         alt="Evento esportivo" loading="lazy">
+                    <span class="legenda">Esporte e superação</span>
+                </button>
+
+                <button type="button" class="galeria-item revelar"
+                    data-grande="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80"
+                    data-legenda="Arena esportiva">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80"
+                         alt="Arena esportiva" loading="lazy">
+                    <span class="legenda">Arena esportiva</span>
+                </button>
+
+                <button type="button" class="galeria-item revelar"
+                    data-grande="https://images.unsplash.com/photo-1506629905607-d9c297d4e9a6?auto=format&fit=crop&w=1600&q=80"
+                    data-legenda="Atleta se preparando para treinar">
+                    <img src="https://images.unsplash.com/photo-1506629905607-d9c297d4e9a6?auto=format&fit=crop&w=900&q=80"
+                         alt="Atleta se preparando para treinar" loading="lazy">
+                    <span class="legenda">Antes do treino</span>
+                </button>
+
+                <button type="button" class="galeria-item revelar"
+                    data-grande="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80"
+                    data-legenda="Atleta praticando esporte">
+                    <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80"
+                         alt="Atleta praticando esporte" loading="lazy">
+                    <span class="legenda">Em ação</span>
+                </button>
 
             </div>
         </section>
 
+        <!-- QUIZ -->
+        <section id="quiz">
+            <h2>Teste seus conhecimentos</h2>
+
+            <p class="descricao">
+                Responda cinco perguntas sobre a história do judô brasileiro.
+            </p>
+
+            <div class="quiz" id="quiz-caixa">
+                <div class="quiz-topo">
+                    <span id="quiz-progresso-texto">Pergunta 1 de 5</span>
+                    <span id="quiz-pontos">Acertos: 0</span>
+                </div>
+                <div class="quiz-barra" aria-hidden="true"><div id="quiz-barra-interna"></div></div>
+
+                <div id="quiz-conteudo"></div>
+            </div>
+        </section>
+
         <!-- VALORES -->
-        <section class="escuro">
+        <section class="escuro" id="valores">
             <h2>Os valores do judô</h2>
 
             <div class="grade">
 
-                <article class="card">
+                <article class="card revelar">
                     <div class="card-conteudo">
+                        <span class="valor-icone" aria-hidden="true">🤝</span>
                         <h3>Respeito</h3>
                         <p>
                             Respeitar professores, colegas,
@@ -483,8 +884,9 @@
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card revelar">
                     <div class="card-conteudo">
+                        <span class="valor-icone" aria-hidden="true">🎯</span>
                         <h3>Disciplina</h3>
                         <p>
                             Treinar com responsabilidade
@@ -493,8 +895,9 @@
                     </div>
                 </article>
 
-                <article class="card">
+                <article class="card revelar">
                     <div class="card-conteudo">
+                        <span class="valor-icone" aria-hidden="true">🥋</span>
                         <h3>Amizade</h3>
                         <p>
                             Aprender junto com os colegas
@@ -512,7 +915,381 @@
         <h3>🥋 Judô Brasil</h3>
         <p>Projeto acadêmico sobre o judô brasileiro.</p>
         <p>Respeito, disciplina e superação.</p>
+        <p><small>© <span id="ano"></span></small></p>
     </footer>
+
+    <button id="topo" type="button" aria-label="Voltar ao topo">↑</button>
+
+    <dialog id="lightbox" aria-label="Foto ampliada">
+        <div class="lb-palco">
+            <button class="lb-btn lb-fechar" type="button" aria-label="Fechar">✕</button>
+            <button class="lb-btn lb-ant" type="button" aria-label="Foto anterior">‹</button>
+            <figure>
+                <img id="lb-img" src="" alt="">
+                <figcaption id="lb-legenda"></figcaption>
+            </figure>
+            <button class="lb-btn lb-prox" type="button" aria-label="Próxima foto">›</button>
+        </div>
+    </dialog>
+
+    <script>
+    (() => {
+        'use strict';
+
+        const $  = (seletor, contexto = document) => contexto.querySelector(seletor);
+        const $$ = (seletor, contexto = document) => [...contexto.querySelectorAll(seletor)];
+        const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- 1. Modo claro / escuro ---------- */
+        const raiz = document.documentElement;
+        const btnTema = $('#btn-tema');
+
+        function aplicarTema(tema) {
+            raiz.dataset.tema = tema;
+            const escuro = tema === 'escuro';
+            btnTema.textContent = escuro ? '☀️' : '🌙';
+            btnTema.setAttribute('aria-pressed', String(escuro));
+            btnTema.setAttribute('aria-label', escuro ? 'Ativar modo claro' : 'Ativar modo escuro');
+        }
+
+        let temaSalvo = null;
+        try { temaSalvo = localStorage.getItem('tema'); } catch (e) {}
+        aplicarTema(temaSalvo || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'));
+
+        btnTema.addEventListener('click', () => {
+            const novo = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+            aplicarTema(novo);
+            try { localStorage.setItem('tema', novo); } catch (e) {}
+        });
+
+        /* ---------- 2. Menu responsivo ---------- */
+        const btnMenu = $('#btn-menu');
+        const menu = $('#menu');
+
+        function fecharMenu() {
+            menu.classList.remove('aberto');
+            btnMenu.setAttribute('aria-expanded', 'false');
+            btnMenu.setAttribute('aria-label', 'Abrir menu');
+        }
+
+        btnMenu.addEventListener('click', () => {
+            const aberto = menu.classList.toggle('aberto');
+            btnMenu.setAttribute('aria-expanded', String(aberto));
+            btnMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+        });
+
+        $$('a', menu).forEach(link => link.addEventListener('click', fecharMenu));
+
+        /* ---------- 3. Rolagem: progresso, cabeçalho e voltar ao topo ---------- */
+        const barra = $('#progresso');
+        const cabecalho = $('#cabecalho');
+        const btnTopo = $('#topo');
+        let aguardando = false;
+
+        function aoRolar() {
+            const rolado = window.scrollY;
+            const total = document.documentElement.scrollHeight - window.innerHeight;
+            barra.style.transform = `scaleX(${total > 0 ? rolado / total : 0})`;
+            cabecalho.classList.toggle('rolou', rolado > 10);
+            btnTopo.classList.toggle('visivel', rolado > 600);
+            aguardando = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!aguardando) {
+                aguardando = true;
+                requestAnimationFrame(aoRolar);
+            }
+        }, { passive: true });
+        aoRolar();
+
+        btnTopo.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: reduzMovimento ? 'auto' : 'smooth' });
+        });
+
+        /* ---------- 4. Link ativo do menu conforme a seção ---------- */
+        const links = $$('a', menu);
+        const secoes = links
+            .map(link => $(link.getAttribute('href')))
+            .filter(Boolean);
+
+        if ('IntersectionObserver' in window) {
+            const observadorSecoes = new IntersectionObserver(entradas => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        links.forEach(link => {
+                            const atual = link.getAttribute('href') === '#' + entrada.target.id;
+                            link.classList.toggle('ativo', atual);
+                            if (atual) link.setAttribute('aria-current', 'true');
+                            else link.removeAttribute('aria-current');
+                        });
+                    }
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+
+            secoes.forEach(secao => observadorSecoes.observe(secao));
+
+            /* ---------- 5. Revelar elementos ao rolar ---------- */
+            const observadorRevelar = new IntersectionObserver((entradas, obs) => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('visivel');
+                        obs.unobserve(entrada.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            $$('.revelar').forEach((el, i) => {
+                el.style.transitionDelay = (i % 3) * 0.08 + 's';
+                observadorRevelar.observe(el);
+            });
+        } else {
+            $$('.revelar').forEach(el => el.classList.add('visivel'));
+        }
+
+        /* ---------- 6. Cards dos atletas: "Saiba mais" ---------- */
+        $$('.mais').forEach(botao => {
+            botao.addEventListener('click', () => {
+                const extra = document.getElementById(botao.getAttribute('aria-controls'));
+                const abrir = botao.getAttribute('aria-expanded') !== 'true';
+                botao.setAttribute('aria-expanded', String(abrir));
+                botao.textContent = abrir ? 'Mostrar menos' : 'Saiba mais';
+                extra.hidden = !abrir;
+            });
+        });
+
+        /* ---------- 7. Vídeos do YouTube (carrega só ao clicar) ---------- */
+        function extrairIdYoutube(url) {
+            if (!url) return null;
+            const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+            return m ? m[1] : null;
+        }
+
+        $$('.video').forEach(cartao => {
+            const palco = $('.palco', cartao);
+            const titulo = cartao.dataset.titulo;
+            const id = extrairIdYoutube(cartao.dataset.youtube);
+
+            if (id) {
+                palco.innerHTML =
+                    '<button class="play" type="button" aria-label="Reproduzir vídeo: ' + titulo + '">' +
+                    '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy">' +
+                    '<span class="play-icone" aria-hidden="true">▶</span></button>';
+
+                $('.play', palco).addEventListener('click', () => {
+                    palco.innerHTML =
+                        '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" ' +
+                        'title="' + titulo + '" ' +
+                        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+                });
+            } else {
+                const busca = encodeURIComponent(cartao.dataset.busca);
+                palco.innerHTML =
+                    '<a class="sem-video" href="https://www.youtube.com/results?search_query=' + busca + '" target="_blank" rel="noopener">' +
+                    '<span aria-hidden="true">▶</span><strong>Assistir no YouTube</strong>' +
+                    '<small>' + cartao.dataset.busca + '</small></a>';
+            }
+        });
+
+        /* ---------- 8. Galeria com lightbox ---------- */
+        const lightbox = $('#lightbox');
+        const lbImg = $('#lb-img');
+        const lbLegenda = $('#lb-legenda');
+        const itensGaleria = $$('.galeria-item');
+        let indiceAtual = 0;
+        let ultimoFocado = null;
+
+        function mostrarFoto(i) {
+            indiceAtual = (i + itensGaleria.length) % itensGaleria.length;
+            const item = itensGaleria[indiceAtual];
+            lbImg.src = item.dataset.grande;
+            lbImg.alt = $('img', item).alt;
+            lbLegenda.textContent = item.dataset.legenda + ' (' + (indiceAtual + 1) + ' de ' + itensGaleria.length + ')';
+        }
+
+        itensGaleria.forEach((item, i) => {
+            item.addEventListener('click', () => {
+                ultimoFocado = item;
+                mostrarFoto(i);
+                lightbox.showModal();
+            });
+        });
+
+        $('.lb-fechar', lightbox).addEventListener('click', () => lightbox.close());
+        $('.lb-ant', lightbox).addEventListener('click', () => mostrarFoto(indiceAtual - 1));
+        $('.lb-prox', lightbox).addEventListener('click', () => mostrarFoto(indiceAtual + 1));
+
+        lightbox.addEventListener('click', e => {
+            if (e.target === lightbox || e.target.classList.contains('lb-palco')) lightbox.close();
+        });
+
+        lightbox.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') mostrarFoto(indiceAtual - 1);
+            if (e.key === 'ArrowRight') mostrarFoto(indiceAtual + 1);
+        });
+
+        lightbox.addEventListener('close', () => { if (ultimoFocado) ultimoFocado.focus(); });
+
+        /* ---------- 9. Quiz ---------- */
+        const perguntas = [
+            {
+                texto: 'Quem criou o judô?',
+                opcoes: ['Jigoro Kano', 'Helio Gracie', 'Morihei Ueshiba', 'Gichin Funakoshi'],
+                certa: 0,
+                explicacao: 'Jigoro Kano criou o judô no Japão.'
+            },
+            {
+                texto: 'Em que ano o judô foi criado?',
+                opcoes: ['1882', '1908', '1952', '1972'],
+                certa: 0,
+                explicacao: 'O judô nasceu em 1882.'
+            },
+            {
+                texto: 'Quem conquistou o ouro olímpico em Barcelona, em 1992?',
+                opcoes: ['Rogério Sampaio', 'Aurélio Miguel', 'Rafael Silva', 'Flávio Canto'],
+                certa: 0,
+                explicacao: 'Rogério Sampaio foi o ouro brasileiro em Barcelona 1992.'
+            },
+            {
+                texto: 'Quem foi campeã olímpica nos Jogos de Londres, em 2012?',
+                opcoes: ['Sarah Menezes', 'Rafaela Silva', 'Mayra Aguiar', 'Ketleyn Quadros'],
+                certa: 0,
+                explicacao: 'Sarah Menezes foi ouro em Londres 2012.'
+            },
+            {
+                texto: 'Quem conquistou o primeiro ouro do Brasil nos Jogos Rio 2016?',
+                opcoes: ['Rafaela Silva', 'Thiago Braz', 'Isaquias Queiroz', 'Martine Grael'],
+                certa: 0,
+                explicacao: 'Rafaela Silva venceu a final do judô até 57 kg e abriu o quadro de ouros do Brasil.'
+            }
+        ];
+
+        const quizConteudo = $('#quiz-conteudo');
+        const quizTexto = $('#quiz-progresso-texto');
+        const quizPontos = $('#quiz-pontos');
+        const quizBarra = $('#quiz-barra-interna');
+        let atual = 0;
+        let acertos = 0;
+
+        function embaralhar(lista) {
+            const copia = lista.map((texto, indice) => ({ texto, indice }));
+            for (let i = copia.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copia[i], copia[j]] = [copia[j], copia[i]];
+            }
+            return copia;
+        }
+
+        function mostrarPergunta() {
+            const p = perguntas[atual];
+            quizTexto.textContent = 'Pergunta ' + (atual + 1) + ' de ' + perguntas.length;
+            quizPontos.textContent = 'Acertos: ' + acertos;
+            quizBarra.style.width = (atual / perguntas.length * 100) + '%';
+
+            quizConteudo.innerHTML = '';
+
+            const titulo = document.createElement('h3');
+            titulo.textContent = p.texto;
+
+            const caixaOpcoes = document.createElement('div');
+            caixaOpcoes.className = 'opcoes';
+
+            const feedback = document.createElement('p');
+            feedback.className = 'feedback';
+            feedback.setAttribute('aria-live', 'polite');
+
+            embaralhar(p.opcoes).forEach(opcao => {
+                const botao = document.createElement('button');
+                botao.type = 'button';
+                botao.className = 'opcao';
+                botao.textContent = opcao.texto;
+                botao.dataset.indice = opcao.indice;
+                botao.addEventListener('click', () => responder(botao, caixaOpcoes, feedback));
+                caixaOpcoes.appendChild(botao);
+            });
+
+            quizConteudo.append(titulo, caixaOpcoes, feedback);
+        }
+
+        function responder(botao, caixaOpcoes, feedback) {
+            const p = perguntas[atual];
+            const acertou = Number(botao.dataset.indice) === p.certa;
+
+            $$('.opcao', caixaOpcoes).forEach(b => {
+                b.disabled = true;
+                if (Number(b.dataset.indice) === p.certa) b.classList.add('certa');
+            });
+
+            if (acertou) {
+                acertos++;
+                feedback.textContent = '✅ Correto! ' + p.explicacao;
+            } else {
+                botao.classList.add('errada');
+                feedback.textContent = '❌ Não foi dessa vez. ' + p.explicacao;
+            }
+
+            quizPontos.textContent = 'Acertos: ' + acertos;
+
+            const proximo = document.createElement('button');
+            proximo.type = 'button';
+            proximo.className = 'botao';
+            proximo.textContent = atual === perguntas.length - 1 ? 'Ver resultado' : 'Próxima pergunta';
+            proximo.addEventListener('click', () => {
+                atual++;
+                if (atual < perguntas.length) mostrarPergunta();
+                else mostrarResultado();
+            });
+            quizConteudo.appendChild(proximo);
+            proximo.focus();
+        }
+
+        function mostrarResultado() {
+            quizBarra.style.width = '100%';
+            quizTexto.textContent = 'Quiz concluído';
+
+            let mensagem = 'Vale a pena rever a história do judô brasileiro e tentar de novo!';
+            if (acertos === perguntas.length) mensagem = 'Perfeito! Você domina a história do judô brasileiro.';
+            else if (acertos >= 3) mensagem = 'Muito bem! Você conhece bastante sobre o judô brasileiro.';
+
+            quizConteudo.innerHTML = '';
+            const caixa = document.createElement('div');
+            caixa.className = 'resultado';
+            caixa.innerHTML = '<div class="nota">' + acertos + ' / ' + perguntas.length + '</div><p></p>';
+            $('p', caixa).textContent = mensagem;
+
+            const reiniciar = document.createElement('button');
+            reiniciar.type = 'button';
+            reiniciar.className = 'botao';
+            reiniciar.textContent = 'Jogar de novo';
+            reiniciar.addEventListener('click', () => {
+                atual = 0;
+                acertos = 0;
+                mostrarPergunta();
+            });
+
+            caixa.appendChild(reiniciar);
+            quizConteudo.appendChild(caixa);
+        }
+
+        mostrarPergunta();
+
+        /* ---------- 10. Imagem reserva se alguma foto não carregar ---------- */
+        const reserva = 'data:image/svg+xml,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">' +
+            '<rect width="400" height="260" fill="#087443"/>' +
+            '<text x="200" y="155" font-size="90" text-anchor="middle">🥋</text></svg>'
+        );
+
+        $$('img').forEach(img => {
+            const trocar = () => { if (img.src !== reserva) img.src = reserva; };
+            img.addEventListener('error', trocar, { once: true });
+            if (img.complete && img.naturalWidth === 0 && img.src) trocar();
+        });
+
+        /* ---------- 11. Ano no rodapé ---------- */
+        $('#ano').textContent = new Date().getFullYear();
+    })();
+    </script>
 
 </body>
 </html>
